@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz cumpleaños! 🍥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fondo con shuriken y kunai flotando (los genera script.js) -->
+  <div id="fondo" aria-hidden="true"></div>
+
+  <!-- Texto japonés decorativo a los lados -->
+  <div class="kanji kanji-izq" aria-hidden="true">お誕生日</div>
+  <div class="kanji kanji-der" aria-hidden="true">おめでとう</div>
+
+  <!-- ===================== ESCENA 1: EL REGALO ===================== -->
+  <section id="escena-regalo" class="escena activa">
+    <button id="regalo" class="regalo" aria-label="Abrir el regalo">
+      <div class="tapa">
+        <div class="lazo"></div>
+      </div>
+      <div class="caja">
+        <span class="sello">忍</span>
+      </div>
+    </button>
+    <p class="pista">Toca el regalo, ninja 🍥</p>
+  </section>
+
+  <!-- ===================== ESCENA 2: LA CARTA ===================== -->
+  <section id="escena-carta" class="escena">
+    <div class="pergamino">
+      <div class="rodillo"></div>
+
+      <div id="papel" class="papel">
+        <span class="esquina esquina-1" aria-hidden="true">🍥</span>
+        <span class="esquina esquina-2" aria-hidden="true">🍜</span>
+        <h1>¡Feliz cumpleaños!</h1>
+        <p class="subtitulo">お誕生日おめでとう</p>
+
+        <!-- ✍️ ESCRIBE TU CARTA AQUÍ: cada párrafo va entre <p> y </p> -->
+        <div class="texto-carta">
+          <p>Querida [nombre de tu amiga]:</p>
+          <p>Aquí va el primer párrafo de tu carta...</p>
+          <p>Aquí puedes seguir escribiendo todo lo que le quieras decir...</p>
+          <p>Y aquí el cierre, con mucho cariño.</p>
+          <p class="firma">— Valeria 🍜</p>
+        </div>
+        <!-- ✍️ FIN DE LA CARTA -->
+
+        <div class="separador">✦ ✦ ✦</div>
+      </div>
+
+      <div class="rodillo"></div>
+    </div>
+
+    <button id="btn-mas" class="boton boton-oculto">
+      Espera… ¡hay un regalo más! 🎁
+    </button>
+  </section>
+
+  <!-- ===================== ESCENA 3: EL DIBUJO ===================== -->
+  <section id="escena-dibujo" class="escena">
+    <h2 class="titulo-dibujo">Lo hice para ti ✨</h2>
+    <div class="marco">
+      <!-- 🖼️ Pon tu dibujo en la carpeta img/ con el nombre dibujo.png -->
+      <img id="dibujo" src="img/dibujo.png" alt="Dibujo hecho para ti">
+    </div>
+    <a id="btn-descargar" class="boton" href="img/dibujo.png" download="dibujo-de-cumpleanos.png">
+      Descargar mi dibujo ⬇️
+    </a>
+    <button id="btn-volver" class="boton boton-secundario">Volver a leer la carta 📜</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

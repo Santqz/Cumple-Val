@@ -1,0 +1,346 @@
+/* ============ Colores (cámbialos si quieres) ============ */
+:root {
+  --naranja: #ff7a00;
+  --naranja-claro: #ffa53d;
+  --azul-noche: #141a33;
+  --azul: #233063;
+  --papel: #f6e7c4;
+  --papel-oscuro: #e2c98f;
+  --madera: #7a4a24;
+  --rojo: #c8342b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Patrick Hand', cursive;
+  color: var(--azul-noche);
+  background:
+    radial-gradient(circle at 50% 30%, #2d3a7a 0%, var(--azul-noche) 70%);
+  overflow-x: hidden;
+}
+
+/* ============ Fondo animado ============ */
+#fondo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.flotante {
+  position: absolute;
+  bottom: -60px;
+  opacity: .35;
+  animation: subir linear infinite;
+}
+.flotante svg { width: 100%; height: 100%; display: block; }
+.flotante.shuriken svg { animation: girar 2s linear infinite; }
+
+@keyframes subir {
+  to { transform: translateY(-115vh) rotate(25deg); }
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.kanji {
+  position: fixed;
+  top: 50%;
+  writing-mode: vertical-rl;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  color: var(--naranja);
+  opacity: .25;
+  letter-spacing: .4em;
+  transform: translateY(-50%);
+  z-index: 0;
+  font-weight: bold;
+}
+.kanji-izq { left: 2vw; }
+.kanji-der { right: 2vw; }
+
+/* ============ Escenas ============ */
+.escena {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+}
+.escena.activa { display: flex; animation: aparecer .6s ease; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ============ El regalo ============ */
+.regalo {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  animation: temblar 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,.5));
+}
+.regalo:hover { animation-duration: .8s; }
+
+@keyframes temblar {
+  0%, 100% { transform: scale(1) rotate(0); }
+  10%  { transform: scale(1.05) rotate(-6deg); }
+  20%  { transform: scale(1.05) rotate(6deg); }
+  30%  { transform: scale(1.05) rotate(-4deg); }
+  40%  { transform: scale(1.05) rotate(4deg); }
+  50%  { transform: scale(1.12) rotate(0); }
+  70%  { transform: scale(.94); }
+}
+
+.caja {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 180px;
+  height: 140px;
+  background: var(--naranja);
+  border-radius: 6px;
+  /* cinta vertical */
+  background-image: linear-gradient(90deg,
+    transparent 42%, var(--azul) 42%, var(--azul) 58%, transparent 58%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sello {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: #fff;
+  font-size: 1.7rem;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff3;
+  font-weight: bold;
+}
+
+.tapa {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 200px;
+  height: 45px;
+  background: var(--naranja-claro);
+  border-radius: 6px;
+  background-image: linear-gradient(90deg,
+    transparent 42%, var(--azul) 42%, var(--azul) 58%, transparent 58%);
+  z-index: 2;
+  transition: transform .8s cubic-bezier(.5,-0.5,.5,1.5), opacity .8s;
+}
+
+/* moño */
+.lazo {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 36px;
+}
+.lazo::before, .lazo::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 38px;
+  height: 34px;
+  border: 9px solid var(--azul);
+  border-radius: 50% 50% 0 50%;
+}
+.lazo::before { left: 0; transform: rotate(-20deg); }
+.lazo::after  { right: 0; transform: rotate(20deg) scaleX(-1); }
+
+/* al abrir */
+.regalo.abierto { animation: none; }
+.regalo.abierto .tapa {
+  transform: translateY(-160px) rotate(-35deg);
+  opacity: 0;
+}
+.regalo.abierto .caja { animation: sacudida .4s ease 2; }
+@keyframes sacudida {
+  50% { transform: scale(1.1, .9); }
+}
+
+.pista {
+  color: #fff;
+  font-size: 1.5rem;
+  opacity: .85;
+  animation: parpadeo 2s ease-in-out infinite;
+}
+@keyframes parpadeo { 50% { opacity: .35; } }
+
+/* ============ La carta (pergamino) ============ */
+.pergamino {
+  width: min(620px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rodillo {
+  width: 108%;
+  height: 26px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #a86a37, var(--madera) 60%, #4d2c12);
+  box-shadow: 0 4px 8px rgba(0,0,0,.4);
+  position: relative;
+  z-index: 2;
+}
+.rodillo::before, .rodillo::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 20px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--rojo);
+}
+.rodillo::before { left: -10px; }
+.rodillo::after  { right: -10px; }
+
+.papel {
+  position: relative;
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 2.2rem;
+  background:
+    linear-gradient(90deg, var(--papel-oscuro) 0%, var(--papel) 8%, var(--papel) 92%, var(--papel-oscuro) 100%);
+  transition: max-height 1.4s ease, padding 1.4s ease;
+}
+.papel.desenrollado {
+  max-height: 65vh;
+  overflow-y: auto;
+  padding: 2rem 2.2rem;
+}
+
+/* barra de scroll naranja */
+.papel::-webkit-scrollbar { width: 8px; }
+.papel::-webkit-scrollbar-thumb { background: var(--naranja); border-radius: 4px; }
+
+.papel h1 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  letter-spacing: 2px;
+  color: var(--naranja);
+  text-align: center;
+  text-shadow: 3px 3px 0 var(--azul);
+}
+.subtitulo {
+  text-align: center;
+  color: var(--rojo);
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+.texto-carta p {
+  font-size: 1.35rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+.firma { text-align: right; font-weight: bold; }
+.separador {
+  text-align: center;
+  color: var(--naranja);
+  letter-spacing: .5em;
+  margin-top: 1rem;
+}
+.esquina {
+  position: absolute;
+  top: 12px;
+  font-size: 1.8rem;
+}
+.esquina-1 { left: 14px; transform: rotate(-15deg); }
+.esquina-2 { right: 14px; transform: rotate(15deg); }
+
+/* ============ Botones ============ */
+.boton {
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 1.5px;
+  color: #fff;
+  background: var(--naranja);
+  border: 3px solid var(--azul-noche);
+  border-radius: 12px;
+  padding: .7rem 1.6rem;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 6px 0 var(--azul);
+  transition: transform .15s, box-shadow .15s, opacity .5s;
+}
+.boton:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--azul); }
+.boton:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--azul); }
+
+.boton-secundario {
+  background: transparent;
+  color: var(--naranja-claro);
+  border-color: var(--naranja-claro);
+  box-shadow: none;
+  font-size: 1.15rem;
+}
+.boton-secundario:hover { box-shadow: none; }
+
+.boton-oculto {
+  opacity: 0;
+  pointer-events: none;
+}
+.boton-visible {
+  opacity: 1;
+  pointer-events: auto;
+  animation: latido 1.4s ease-in-out infinite;
+}
+@keyframes latido { 50% { transform: scale(1.06); } }
+
+/* ============ El dibujo ============ */
+.titulo-dibujo {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: var(--naranja);
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0 #000;
+}
+.marco {
+  padding: 14px;
+  background: var(--papel);
+  border: 6px solid var(--madera);
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(255,122,0,.45);
+  animation: aparecer 1s ease;
+}
+.marco img {
+  display: block;
+  max-width: min(520px, 82vw);
+  max-height: 60vh;
+  object-fit: contain;
+}
+
+/* ============ Confeti ============ */
+.confeti {
+  position: fixed;
+  top: -40px;
+  z-index: 50;
+  pointer-events: none;
+  animation: caer linear forwards;
+}
+@keyframes caer {
+  to { transform: translateY(110vh) rotate(720deg); opacity: .7; }
+}
+
+@media (max-width: 600px) {
+  .kanji { display: none; }
+  .papel.desenrollado { padding: 1.5rem 1.3rem; }
+}
