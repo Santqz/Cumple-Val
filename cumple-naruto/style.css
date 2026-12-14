@@ -2,8 +2,9 @@
 :root {
   --naranja: #ff7a00;
   --naranja-claro: #ffa53d;
-  --azul-noche: #141a33;
+  --azul-noche: #0a1030;
   --azul: #233063;
+  --azul-neon: #3d7bff;
   --papel: #f6e7c4;
   --papel-oscuro: #e2c98f;
   --madera: #7a4a24;
@@ -17,7 +18,7 @@ body {
   font-family: 'Patrick Hand', cursive;
   color: var(--azul-noche);
   background:
-    radial-gradient(circle at 50% 30%, #2d3a7a 0%, var(--azul-noche) 70%);
+    radial-gradient(circle at 50% 30%, #15205a 0%, var(--azul-noche) 70%);
   overflow-x: hidden;
 }
 
@@ -86,19 +87,22 @@ body {
   background: none;
   border: none;
   cursor: pointer;
-  animation: temblar 1.6s ease-in-out infinite;
+  animation: temblar 1.2s ease-in-out infinite;
+  flex-shrink: 0;
+  margin-top: 1.6rem;
   filter: drop-shadow(0 15px 25px rgba(0,0,0,.5));
 }
-.regalo:hover { animation-duration: .8s; }
+.regalo:hover { animation-duration: .7s; }
 
 @keyframes temblar {
-  0%, 100% { transform: scale(1) rotate(0); }
-  10%  { transform: scale(1.05) rotate(-6deg); }
-  20%  { transform: scale(1.05) rotate(6deg); }
-  30%  { transform: scale(1.05) rotate(-4deg); }
-  40%  { transform: scale(1.05) rotate(4deg); }
-  50%  { transform: scale(1.12) rotate(0); }
-  70%  { transform: scale(.94); }
+  0%, 100% { transform: translateX(0) rotate(0); }
+  8%  { transform: translateX(-10px) rotate(-9deg) scale(1.05); }
+  16% { transform: translateX(10px)  rotate(9deg)  scale(1.05); }
+  24% { transform: translateX(-9px)  rotate(-8deg) scale(1.05); }
+  32% { transform: translateX(9px)   rotate(8deg)  scale(1.05); }
+  40% { transform: translateX(-6px)  rotate(-5deg); }
+  48% { transform: translateX(6px)   rotate(5deg); }
+  56% { transform: translateX(0)     rotate(0); }
 }
 
 .caja {
@@ -343,4 +347,105 @@ body {
 @media (max-width: 600px) {
   .kanji { display: none; }
   .papel.desenrollado { padding: 1.5rem 1.3rem; }
+}
+
+/* ============ Portada estilo neón ============ */
+#escena-regalo { gap: .6rem; padding: 1rem; text-align: center; }
+
+.dedicatoria {
+  font-family: 'Londrina Solid', cursive;
+  font-weight: 300;
+  font-size: 1.5rem;
+  color: var(--naranja-claro);
+  text-shadow: 0 0 8px var(--naranja);
+}
+
+.pastel {
+  width: min(210px, 55vw, 26vh);
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.trazo-azul    { stroke: var(--azul-neon);     filter: drop-shadow(0 0 5px var(--azul-neon)); }
+.trazo-naranja { stroke: var(--naranja-claro); filter: drop-shadow(0 0 5px var(--naranja)); }
+.llama { animation: llama .5s ease-in-out infinite alternate; }
+@keyframes llama { to { opacity: .5; } }
+
+.titulo-neon {
+  font-family: 'Londrina Solid', cursive;
+  color: #fff;
+  line-height: .95;
+  display: flex;
+  flex-direction: column;
+}
+.linea-1 { font-weight: 100; font-size: clamp(2.6rem, 8vh, 4.4rem); }
+.linea-2 {
+  font-weight: 900;
+  font-size: clamp(3.6rem, 12vh, 6.5rem);
+  color: var(--naranja-claro);
+  text-shadow: 0 0 6px var(--naranja), 0 0 22px var(--naranja);
+}
+.linea-3 { font-weight: 900; font-size: clamp(2rem, 6vh, 3.2rem); }
+
+#escena-regalo .pista { font-size: 1.3rem; }
+
+/* ============ Globos ============ */
+#globos {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.globo {
+  position: absolute;
+  top: 100%;
+  animation: flotar linear forwards;
+}
+.globo svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: mecer 2.4s ease-in-out infinite alternate;
+}
+@keyframes flotar { to { transform: translateY(calc(-100vh - 200px)); } }
+@keyframes mecer {
+  from { transform: translateX(-12px) rotate(-5deg); }
+  to   { transform: translateX(12px)  rotate(5deg); }
+}
+
+.titulo-neon .linea-1, .titulo-neon .linea-3, .pista { text-shadow: 0 0 10px #0a1030, 0 0 20px #0a1030; }
+
+/* ============ Ajustes para celular ============ */
+/* Alto real visible (descontando la barra del navegador) */
+@supports (min-height: 100svh) {
+  body, .escena { min-height: 100svh; }
+}
+
+@media (max-width: 600px) {
+  /* Los rodillos ya no se salen por los lados */
+  .pergamino { width: 86vw; }
+}
+
+/* Pantallas bajitas: todo más compacto para que quepa */
+@media (max-height: 680px) {
+  #escena-regalo { gap: .3rem; padding: .5rem; }
+  .dedicatoria { font-size: 1.2rem; }
+  .pastel { width: min(150px, 20vh); }
+  .linea-1 { font-size: 2.2rem; }
+  .linea-2 { font-size: 3.4rem; }
+  .linea-3 { font-size: 1.8rem; }
+  .regalo { zoom: .8; }
+  #escena-dibujo { gap: .8rem; padding: .8rem; }
+  .titulo-dibujo { font-size: 1.8rem; }
+  .marco img { max-height: 55vh; max-height: 55svh; }
+  #escena-carta { gap: 1rem; padding: 1rem; }
+  .papel.desenrollado { max-height: 62vh; max-height: 62svh; }
 }

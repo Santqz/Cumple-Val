@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>¡Feliz cumpleaños! 🍥</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Londrina+Solid:wght@100;300;900&family=Patrick+Hand&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- Fondo con shuriken y kunai flotando (los genera script.js) -->
   <div id="fondo" aria-hidden="true"></div>
+  <!-- Globos que suben (los genera script.js) -->
+  <div id="globos" aria-hidden="true"></div>
 
   <!-- Texto japonés decorativo a los lados -->
   <div class="kanji kanji-izq" aria-hidden="true">お誕生日</div>
@@ -19,6 +21,34 @@
 
   <!-- ===================== ESCENA 1: EL REGALO ===================== -->
   <section id="escena-regalo" class="escena activa">
+    <!-- ✍️ Frase pequeña de arriba -->
+    <p class="dedicatoria">¡Para mi ninja favorita!</p>
+
+    <!-- Pastel de neón -->
+    <svg class="pastel" viewBox="0 0 200 150" aria-hidden="true">
+      <g class="trazo-azul">
+        <path d="M62 68V36M88 68V36M112 68V36M138 68V36"/>
+        <rect x="40" y="68" width="120" height="32" rx="8"/>
+        <rect x="24" y="100" width="152" height="40" rx="8"/>
+        <path d="M10 142H190"/>
+      </g>
+      <g class="trazo-naranja">
+        <path class="llama" d="M62 12q10 12 0 19q-10-7 0-19z"/>
+        <path class="llama" d="M88 12q10 12 0 19q-10-7 0-19z"/>
+        <path class="llama" d="M112 12q10 12 0 19q-10-7 0-19z"/>
+        <path class="llama" d="M138 12q10 12 0 19q-10-7 0-19z"/>
+        <path d="M42 80q10 14 20 0t20 0t20 0t20 0t20 0t16 0"/>
+        <!-- shuriken en el pastel -->
+        <path d="M100 106l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+      </g>
+    </svg>
+
+    <!-- ✍️ Edad -->
+    <h1 class="titulo-neon">
+      <span class="linea-1">¡Feliz</span>
+      <span class="linea-2">19</span>
+      <span class="linea-3">años!</span>
+    </h1>
     <button id="regalo" class="regalo" aria-label="Abrir el regalo">
       <div class="tapa">
         <div class="lazo"></div>
@@ -27,7 +57,7 @@
         <span class="sello">忍</span>
       </div>
     </button>
-    <p class="pista">Toca el regalo, ninja 🍥</p>
+    <p class="pista">Toca el regalo 🍥</p>
   </section>
 
   <!-- ===================== ESCENA 2: LA CARTA ===================== -->
@@ -43,11 +73,10 @@
 
         <!-- ✍️ ESCRIBE TU CARTA AQUÍ: cada párrafo va entre <p> y </p> -->
         <div class="texto-carta">
-          <p>Querida [nombre de tu amiga]:</p>
-          <p>Aquí va el primer párrafo de tu carta...</p>
-          <p>Aquí puedes seguir escribiendo todo lo que le quieras decir...</p>
-          <p>Y aquí el cierre, con mucho cariño.</p>
-          <p class="firma">— Valeria 🍜</p>
+          <p>Muchacha, ¡feliz cumpleaños! Espero que te la pases súper bien hoy y que sigas cumpliendo muchos años más. ❤️</p>
+          <p>Sé que este no ha sido un año muy fácil para ti, que has tenido problemas y complicaciones, pero, de alguna manera, todas esas cosas también nos han acercado más. Espero haber sido un buen amigo para ti durante este año y que, aunque no haya podido ayudarte con todos tus problemas, al menos poder logrado estar ahí para ti cuando lo necesitabas.</p>
+          <p>Quiero que sepas que te quiero mucho y que me alegro compartir este año contigo. Espero que este nuevo año de tu vida te traiga muchas cosas bonitas, tantas como las que tú mereces, y que nunca te falten motivos para sonreír. Felices 19.</p>
+          <p class="firma">— Santiago 🍜</p>
         </div>
         <!-- ✍️ FIN DE LA CARTA -->
 

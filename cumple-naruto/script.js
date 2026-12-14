@@ -29,6 +29,36 @@ function crearFlotante() {
 }
 for (let i = 0; i < 22; i++) crearFlotante();
 
+// ===== Globos de neón =====
+const globos = document.getElementById('globos');
+const COLORES_GLOBO = ['#ff7a00', '#ffa53d', '#3d7bff', '#6fa0ff'];
+const SIMBOLOS = ['忍', '🍥', '★', '忍', ''];
+const azar = lista => lista[Math.floor(Math.random() * lista.length)];
+
+function crearGlobo(retraso = 0) {
+  const g = document.createElement('div');
+  g.className = 'globo';
+  g.style.color = azar(COLORES_GLOBO);
+  g.style.width = 34 + Math.random() * 30 + 'px';
+  g.style.left = Math.random() * 92 + 'vw';
+  g.style.animationDuration = 5 + Math.random() * 5 + 's';
+  g.style.animationDelay = retraso + 's';
+  g.innerHTML = `
+    <svg viewBox="0 0 60 130">
+      <ellipse cx="30" cy="35" rx="27" ry="33"/>
+      <path d="M30 68l-5 8h10z M30 76q-12 14 0 26t0 26"/>
+      <text x="30" y="45" text-anchor="middle" font-size="28"
+            fill="currentColor" stroke="none">${azar(SIMBOLOS)}</text>
+    </svg>`;
+  g.addEventListener('animationend', e => { if (e.target === g) g.remove(); });
+  globos.appendChild(g);
+}
+
+// Al abrir la página sube una gran tanda...
+for (let i = 0; i < 35; i++) crearGlobo(Math.random() * 3);
+// ...y luego siguen saliendo más
+setInterval(() => { if (!document.hidden) crearGlobo(); }, 450);
+
 // ===== Confeti temático =====
 const EMOJIS = ['🍥', '🍜', '⭐', '🧡', '🍃', '✨'];
 function lanzarConfeti(cantidad = 45) {
