@@ -118,3 +118,17 @@ btnMas.addEventListener('click', () => {
 document.getElementById('btn-volver').addEventListener('click', () => {
   irA('escena-carta');
 });
+
+// ===== Música de fondo =====
+// El navegador no deja sonar audio hasta que la persona toque la página,
+// así que se intenta al abrir y, si la bloquea, arranca con el primer toque.
+const musica = document.getElementById('musica');
+const EVENTOS_MUSICA = ['click', 'touchend', 'keydown'];
+
+function iniciarMusica() {
+  musica.play()
+    .then(() => EVENTOS_MUSICA.forEach(ev => document.removeEventListener(ev, iniciarMusica, true)))
+    .catch(() => {}); // bloqueada: se reintenta en el siguiente toque
+}
+EVENTOS_MUSICA.forEach(ev => document.addEventListener(ev, iniciarMusica, true));
+iniciarMusica();
